@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #1428a0; /* Samsung Blue */
+  --color-brand-deep: #0b1a6e;
+  --color-brand-bright: #2d5bff;
+  --color-brand-soft: #7d9bff;
+  --color-ink: #0f1222;
+  --color-sub: #5a6072;
+  --color-line: #e4e7ef;
+  --color-bg: #f6f8fc;
+  --color-mint: #5cf2b0;
+
+  --radius-card: 18px;
+
+  --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg text-ink font-sans leading-[1.6] antialiased;
+    word-break: keep-all;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility hero-bg {
+  background:
+    radial-gradient(1200px 600px at 85% 10%, #2d5bff 0%, transparent 60%),
+    linear-gradient(160deg, var(--color-brand) 0%, var(--color-brand-deep) 100%);
+}
+
+@utility hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
+}
+
+@utility section-pad {
+  padding: clamp(72px, 10vw, 120px) clamp(20px, 5vw, 64px);
+}
+
+@utility px-gutter {
+  padding-inline: clamp(20px, 5vw, 64px);
+}
